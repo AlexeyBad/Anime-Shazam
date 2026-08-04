@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AnimeShazam.Pages.ShazamPage"
+             Title="Anime Shazam"
+             BackgroundColor="#0D0D14">
+
+    <Grid RowDefinitions="*,Auto,*" Padding="24">
+
+        <Button Grid.Row="0"
+                Clicked="OnLogsClicked"
+                WidthRequest="40" HeightRequest="40"
+                CornerRadius="20"
+                Padding="0"
+                BackgroundColor="#1A1A2E"
+                HorizontalOptions="End"
+                VerticalOptions="Start">
+            <Button.ImageSource>
+                <FontImageSource FontFamily="FluentUI"
+                                 Glyph="&#xf378;"
+                                 Size="18"
+                                 Color="#777799" />
+            </Button.ImageSource>
+        </Button>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="40" HorizontalOptions="Center">
+
+            <!-- Mic button with pulse ring -->
+            <Grid WidthRequest="180" HeightRequest="180" HorizontalOptions="Center">
+                <Ellipse x:Name="PulseRing"
+                         WidthRequest="180" HeightRequest="180"
+                         Fill="Transparent"
+                         Stroke="#FF3A5C"
+                         StrokeThickness="2"
+                         Opacity="0" />
+                <Button x:Name="MicButton"
+                        WidthRequest="140" HeightRequest="140"
+                        CornerRadius="70"
+                        BackgroundColor="#2A2A4A"
+                        Clicked="OnMicButtonClicked">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="FluentUI"
+                                         Glyph="&#xe7fd;"
+                                         Size="52"
+                                         Color="White" />
+                    </Button.ImageSource>
+                </Button>
+            </Grid>
+
+            <!-- Status label -->
+            <Label x:Name="StatusLabel"
+                   Text="Tippen zum Erkennen"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center" />
+
+            <!-- Result card -->
+            <Border x:Name="ResultCard"
+                    IsVisible="False"
+                    BackgroundColor="#1A1A2E"
+                    Stroke="#FF3A5C"
+                    StrokeThickness="1"
+                    Padding="24"
+                    WidthRequest="300">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="6">
+                    <Label x:Name="SongTitleLabel"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center" />
+                    <Label x:Name="SongArtistLabel"
+                           FontSize="15"
+                           TextColor="#AAAACC"
+                           HorizontalOptions="Center" />
+                    <BoxView HeightRequest="1" Color="#FF3A5C" Margin="0,10" />
+                    <Label x:Name="SongAnimeLabel"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#FF3A5C"
+                           HorizontalOptions="Center" />
+                    <Button Text="Neu erkennen"
+                            Clicked="OnResetClicked"
+                            BackgroundColor="Transparent"
+                            TextColor="#777799"
+                            FontSize="13"
+                            Margin="0,8,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Error -->
+            <Label x:Name="ErrorLabel"
+                   IsVisible="False"
+                   TextColor="#FF6B6B"
+                   FontSize="14"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+            <Button x:Name="RetryButton"
+                    IsVisible="False"
+                    Text="Nochmal versuchen"
+                    Clicked="OnResetClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="#777799"
+                    FontSize="13" />
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

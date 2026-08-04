@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AnimeShazam.Pages.LogViewerPage"
+             Title="Einstellungen &amp; Logs"
+             BackgroundColor="#0D0D14">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Padding="16" RowSpacing="12">
+
+        <Button Grid.Row="0"
+                Text="Schließen"
+                Clicked="OnCloseClicked"
+                HorizontalOptions="End"
+                BackgroundColor="Transparent"
+                TextColor="#777799"
+                FontSize="14" />
+
+        <VerticalStackLayout Grid.Row="1" Spacing="8">
+            <Label Text="ACRCloud-Zugangsdaten"
+                   TextColor="White"
+                   FontAttributes="Bold"
+                   FontSize="15" />
+            <Label Text="Kostenlosen Zugang auf console.acrcloud.com erstellen (Projekttyp: Audio &amp; Video Recognition)."
+                   TextColor="#777799"
+                   FontSize="12" />
+
+            <Entry x:Name="AccessKeyEntry"
+                   Placeholder="Access Key"
+                   PlaceholderColor="#777799"
+                   TextColor="White"
+                   BackgroundColor="#1A1A2E" />
+
+            <Entry x:Name="AccessSecretEntry"
+                   Placeholder="Access Secret"
+                   PlaceholderColor="#777799"
+                   TextColor="White"
+                   BackgroundColor="#1A1A2E"
+                   IsPassword="True" />
+
+            <Entry x:Name="HostEntry"
+                   Placeholder="Host (z.B. https://identify-eu-west-1.acrcloud.com)"
+                   PlaceholderColor="#777799"
+                   TextColor="White"
+                   BackgroundColor="#1A1A2E" />
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Label x:Name="SettingsStatusLabel"
+                       Grid.Column="0"
+                       TextColor="#7CFC9A"
+                       FontSize="12"
+                       VerticalOptions="Center" />
+                <Button Grid.Column="1"
+                        Text="Speichern"
+                        Clicked="OnSaveSettingsClicked"
+                        BackgroundColor="#2A2A4A"
+                        TextColor="White"
+                        FontSize="13" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <BoxView Grid.Row="2" HeightRequest="1" Color="#1A1A2E" Margin="0,4" />
+
+        <Picker x:Name="LogPicker"
+                Grid.Row="3"
+                Title="Log auswählen"
+                TextColor="White"
+                TitleColor="#AAAACC"
+                BackgroundColor="#1A1A2E"
+                SelectedIndexChanged="OnLogSelected" />
+
+        <Label x:Name="EmptyLabel"
+               Grid.Row="4"
+               Text="Noch keine Logs vorhanden."
+               TextColor="#AAAACC"
+               FontSize="15"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               IsVisible="False" />
+
+        <ScrollView Grid.Row="4" x:Name="LogScrollView">
+            <Editor x:Name="LogEditor"
+                    IsReadOnly="True"
+                    AutoSize="TextChanges"
+                    BackgroundColor="#1A1A2E"
+                    TextColor="#DDDDEE"
+                    FontFamily="Courier"
+                    FontSize="12" />
+        </ScrollView>
+
+    </Grid>
+</ContentPage>
